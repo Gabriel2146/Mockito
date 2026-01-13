@@ -2,11 +2,13 @@ package com.example.demo;
 
 import static org.mockito.Mockito.when;
 
-import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 import org.mockito.InjectMocks;
+
 
 
 public class CalculadoraTest {
@@ -18,9 +20,9 @@ public class CalculadoraTest {
     Calculadora calculadora;
     
     
-    @BeforeAll
+    @BeforeEach
     public void init() {
-        MockitoAnnotations.initMocks(this);
+        MockitoAnnotations.openMocks(this);
 
         when(calculadoraGoogle.sumar(5,5)).thenReturn(10);
     }
@@ -28,7 +30,7 @@ public class CalculadoraTest {
     @Test
     public void testSumaMuestra() {
         int resultado = calculadora.SumaMuestra(5, 5);
-        assert(resultado == 10);
+        Assertions.assertEquals(10, resultado);
     }
 
 }
